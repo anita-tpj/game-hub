@@ -1,8 +1,18 @@
-import { Button, ButtonGroup } from "@chakra-ui/react"
+import {Grid, GridItem, Show} from "@chakra-ui/react";
+
 function App() {
 
   return (
-      <Button>Click me</Button>
+      <Grid templateAreas={{
+          base: `"nav" "main"`,
+          lg: `"nav nav" "aside main"`
+      }}>
+          <GridItem area="nav" bg="red">Nav</GridItem>
+          <GridItem display={{ base: "none", lg: "block" }} area="aside" bg="gold">Aside</GridItem>
+          <GridItem area="main" bg="green">Main</GridItem>
+
+
+      </Grid>
   )
 }
 
