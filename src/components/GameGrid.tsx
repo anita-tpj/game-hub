@@ -1,17 +1,16 @@
-import {Text} from "@chakra-ui/react";
+import {SimpleGrid, Text} from "@chakra-ui/react";
 import UseGames from "@/hooks/useGames";
+import {GameCard} from "@/components/GameCard";
 
 export const GameGrid = () => {
 
 const {games, error} = UseGames()
     return (
-        <div>
+        <SimpleGrid columns={{sm:1, md:2, lg:4}} gap="10px" padding="10px">
             {error && <Text>{error}</Text>}
-            <ul>
-                {games.map(game => <li key={game.id}>{game.name}</li>)}
-            </ul>
-        </div>
-
-
+            {games.map(game =>
+                <GameCard key = {game.id} game = {game} />
+            )}
+        </SimpleGrid>
     );
 };
