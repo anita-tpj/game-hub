@@ -1,17 +1,21 @@
 import React from 'react';
-import {Card, CardBody, CardTitle, Image} from "@chakra-ui/react";
+import {Card, CardBody, Heading, Image, Text} from "@chakra-ui/react";
 import {Game} from "@/hooks/useGames";
+import PlatformIconList from "@/components/PlatformIconList";
 
 
 interface Props {
     game: Game
 }
+
+
 export const GameCard = ({game} : Props) => {
     return (
         <Card.Root overflow="hidden">
             <Image src = {game.background_image} />
             <CardBody>
-                <CardTitle mt="2">{game.name}</CardTitle>
+                <Heading mt="2">{game.name}</Heading>
+                <PlatformIconList platforms={game.parent_platforms.map(p=> p.platform)} />
             </CardBody>
         </Card.Root>
     );
