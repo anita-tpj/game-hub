@@ -6,14 +6,20 @@ import {GenresList} from "@/components/GenresList";
 function App() {
 
   return (
-      <Grid templateAreas={{
+      <Grid
+          templateAreas={{
           base: `"nav" "main"`,
           lg: `"nav nav" "aside main"`
-      }}>
+        }}
+          templateColumns = {{
+              base: '1fr',
+              lg: '250px 1fr'
+          }}
+      >
           <GridItem area="nav">
               <NavBar />
           </GridItem>
-          <GridItem display={{ base: "none", lg: "block" }} area="aside">
+          <GridItem display={{ base: "none", lg: "block" }} area="aside" paddingX={5}>
               <GenresList />
           </GridItem>
           <GridItem area="main">
