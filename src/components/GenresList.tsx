@@ -1,11 +1,11 @@
 import UseGenres from "@/hooks/useGenres";
 
 export const GenresList = () => {
-    const {genres, error, isLoading} = UseGenres();
+    const {data} = UseGenres();
 
     return (
         <ul>
-            {genres.map(genre =>
+            {data.map(genre =>
                 <li key={genre.id}>{genre.name}</li>
             )}
         </ul>

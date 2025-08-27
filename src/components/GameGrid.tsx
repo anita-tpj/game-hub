@@ -6,7 +6,7 @@ import {GameCardContainer} from "@/components/GameCardContainer";
 
 export const GameGrid = () => {
 
-const {games, error, isLoading} = UseGames()
+const {data, error, isLoading} = UseGames()
     const skeletons = [1, 2, 3, 4, 5, 6];
     return (
         <SimpleGrid columns={{sm:1, md:2, lg:4}} gap="10px" padding="10px">
@@ -17,7 +17,7 @@ const {games, error, isLoading} = UseGames()
                 </GameCardContainer>
 
             )}
-            {games.map(game =>
+            {data.map(game =>
                 <GameCardContainer>
                     <GameCard key = {game.id} game = {game} />
                 </GameCardContainer>
