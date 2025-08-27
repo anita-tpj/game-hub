@@ -23,7 +23,7 @@ function App() {
               <NavBar />
           </GridItem>
           <GridItem display={{ base: "none", lg: "block" }} area="aside" paddingX={5}>
-              <GenresList onSelectGenre={(genre) => setSelectedGenre(genre)} />
+              <GenresList selectedGenre = {selectedGenre} onSelectGenre={(genre) => setSelectedGenre(genre)} />
           </GridItem>
           <GridItem area="main">
               <GameGrid selectedGenre = {selectedGenre}/>
