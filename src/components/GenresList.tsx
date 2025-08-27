@@ -1,8 +1,12 @@
-import UseGenres from "@/hooks/useGenres";
-import {HStack, Image, List, Spinner, Text} from "@chakra-ui/react";
+import UseGenres, {Genre} from "@/hooks/useGenres";
+import {Button, HStack, Image, List, Spinner, Text} from "@chakra-ui/react";
 import GetCroppedImageUrl from "@/services/image-url";
 
-export const GenresList = () => {
+interface Props {
+    onSelectGenre: (genre: Genre) => void
+}
+
+export const GenresList = ({onSelectGenre}: Props) => {
     const {data, isLoading, error} = UseGenres();
 
     if(error) return null;
@@ -14,7 +18,7 @@ export const GenresList = () => {
                 <List.Item paddingY={5} key={genre.id}>
                     <HStack>
                         <Image borderRadius={8} boxSize="32px" src={GetCroppedImageUrl(genre.image_background)}/>
-                        <Text fontSize="lg">{genre.name}</Text>
+                        <Button onClick = {() => onSelectGenre(genre)} fontSize="lg" variant="plain">{genre.name}</Button>
                     </HStack>
                 </List.Item>
             )}

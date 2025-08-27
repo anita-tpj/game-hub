@@ -1,4 +1,5 @@
 import useData from "@/hooks/useData";
+import {Genre} from "@/hooks/useGenres";
 
 export interface Platform {
     id: number,
@@ -16,6 +17,6 @@ export interface Game {
 
 }
 
-const UseGames = () => useData<Game>('games')
+const UseGames = (selectedGenre:Genre | null) => useData<Game>('games', {params:{genres:selectedGenre?.id}}, [selectedGenre?.id])
 
 export default UseGames;
