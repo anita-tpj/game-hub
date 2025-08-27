@@ -1,5 +1,5 @@
 import React from 'react';
-import {Card, CardBody, Heading, HStack, Image, Text} from "@chakra-ui/react";
+import {Card, CardBody, Heading, HStack, Image} from "@chakra-ui/react";
 import {Game} from "@/hooks/useGames";
 import PlatformIconList from "@/components/PlatformIconList";
 import {CriticScore} from "@/components/CriticScore";
@@ -13,7 +13,7 @@ interface Props {
 
 export const GameCard = ({game} : Props) => {
     return (
-        <Card.Root overflow="hidden" width="300px">
+        <Card.Root>
             <Image src = {GetCroppedImageUrl(game.background_image)} />
             <CardBody>
                 <Heading mt="2">{game.name}</Heading>
