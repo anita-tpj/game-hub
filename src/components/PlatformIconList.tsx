@@ -32,9 +32,15 @@ const PlatformIconList = ({ platforms = [] }: Props) => {
 
     return (
         <HStack marginY={1}>
-            {platforms.map((platform) => (
-                <Icon key={platform.id} as={iconMap[platform.slug]} color='gray.500'/>
-            ))}
+            {platforms.map((platform) => {
+                const IconComp = iconMap[platform.slug];
+                if (!IconComp) {
+                    // optional: log unknown slugs so you can add them
+                    console.warn("Unknown platform slug:", platform.slug);
+                    return null;
+                }
+                return <Icon as={IconComp} key={platform.id ?? platform.slug} color="gray.500" />;
+            })}
         </HStack>
     );
 };

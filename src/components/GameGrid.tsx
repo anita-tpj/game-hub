@@ -3,16 +3,18 @@ import UseGames, {Platform} from "@/hooks/useGames";
 import {GameCard} from "@/components/GameCard";
 import {GameCardSkeleton} from "@/components/GameCardSkeleton";
 import {GameCardContainer} from "@/components/GameCardContainer";
-import {Genre} from "@/hooks/useGenres";
+import {GameQuery} from "@/App";
 
-interface Props {
-    selectedGenre: Genre | null
-    selectedPlatform: Platform | null
+class gameQuery {
 }
 
-export const GameGrid = ({selectedGenre, selectedPlatform}: Props) => {
+interface Props {
+    gameQuery: GameQuery
+}
 
-const {data, error, isLoading} = UseGames(selectedGenre, selectedPlatform)
+export const GameGrid = ({gameQuery}: Props) => {
+
+const {data, error, isLoading} = UseGames(gameQuery)
     const skeletons = [1, 2, 3, 4, 5, 6];
     return (
         <SimpleGrid columns={{sm:1, md:2, lg:3, xl:4}} gap="10px" padding="10px">
