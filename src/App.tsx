@@ -1,4 +1,4 @@
-import {Grid, GridItem, HStack} from "@chakra-ui/react";
+import {Flex, Grid, GridItem, HStack} from "@chakra-ui/react";
 import {NavBar} from "@/components/NavBar";
 import {GameGrid} from "@/components/GameGrid";
 import {GenresList} from "@/components/GenresList";
@@ -35,10 +35,10 @@ function App() {
               <GenresList selectedGenre = {gameQuery.genre} onSelectGenre={(genre) => setGameQuery({...gameQuery, genre})} />
           </GridItem>
           <GridItem area="main">
-              <HStack marginBottom={5} paddingLeft={2} gap={5}>
+              <Flex marginBottom={5} paddingLeft={2} gap={5}>
                   <PlatformSelector selectedPlatform = {gameQuery.platform} onSelectPlatform = {(platform) => setGameQuery({...gameQuery, platform})} />
                   <SortSelector selectedSortOrder={gameQuery.sortOrder} onSortOrderSelect={(sortOrder)=>setGameQuery({...gameQuery, sortOrder})}/>
-              </HStack>
+              </Flex>
               <GameGrid gameQuery = {gameQuery}/>
           </GridItem>
 
