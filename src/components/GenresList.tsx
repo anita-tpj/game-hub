@@ -10,8 +10,8 @@ interface Props {
 export const GenresList = ({selectedGenre, onSelectGenre}: Props) => {
     const {data, isLoading, error} = UseGenres();
 
-    if(error) return null;
-    if(isLoading) return <Spinner />;
+    // if(error) return null;
+    // if(isLoading) return <Spinner />;
 
     return (
         <>

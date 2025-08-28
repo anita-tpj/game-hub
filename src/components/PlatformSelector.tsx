@@ -12,7 +12,7 @@ interface Props {
 export const PlatformSelector = ({onSelectPlatform, selectedPlatform}: Props) => {
     const {data, error} = UsePlatforms()
 
-    if (error) return null;
+    //if (error) return null;
 
     return (
         <Menu.Root>

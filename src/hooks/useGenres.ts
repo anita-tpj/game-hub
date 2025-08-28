@@ -1,4 +1,5 @@
 import UseData from "@/hooks/useData";
+import genres from '@/data/genres'
 
 
 export interface Genre {
@@ -7,7 +8,8 @@ export interface Genre {
     image_background: string
 }
 
-const UseGenres = () => UseData<Genre>('/genres')
+//const UseGenres = () => UseData<Genre>('/genres')
+const UseGenres = () => ({data:genres, error: null, isLoading: false})
 
 
 export default UseGenres;
