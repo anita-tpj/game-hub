@@ -16,11 +16,11 @@ export const GameCard = ({game} : Props) => {
         <Card.Root>
             <Image src = {GetCroppedImageUrl(game.background_image)} />
             <CardBody>
-                <Heading mt="2">{game.name}</Heading>
-                <HStack justifyContent ="space-between">
+                <HStack justifyContent ="space-between" marginBottom={3}>
                     <PlatformIconList platforms={game.parent_platforms.map(p=> p.platform)} />
                     <CriticScore score={game.metacritic} />
                 </HStack>
+                <Heading mt="2">{game.name}</Heading>
             </CardBody>
         </Card.Root>
     );

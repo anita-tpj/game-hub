@@ -17,7 +17,7 @@ export const GameGrid = ({gameQuery}: Props) => {
 const {data, error, isLoading} = UseGames(gameQuery)
     const skeletons = [1, 2, 3, 4, 5, 6];
     return (
-        <SimpleGrid columns={{sm:1, md:2, lg:3, xl:4}} gap="10px" padding="10px">
+        <SimpleGrid columns={{sm:1, md:2, lg:3, xl:4}} gap={6} padding="10px">
             {error && <Text>{error}</Text>}
             {isLoading && skeletons.map(skeleton =>
                 <GameCardContainer  key={skeleton}>
