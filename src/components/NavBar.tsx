@@ -1,13 +1,17 @@
 import {HStack, Image, Text} from "@chakra-ui/react";
 import logo from "../assets/logo.webp";
 import {ColorModeButton} from "@/components/ui/color-mode";
-import {SerachInput} from "@/components/SerachInput";
+import {SearchInput} from "@/components/SearchInput";
 
-export const NavBar = () => {
+
+interface Props {
+    onSearch: (serachQuery: string) => void,
+}
+export const NavBar = ({onSearch}: Props) => {
     return (
         <HStack padding="10px">
             <Image src={logo} boxSize='60px' />
-            <SerachInput />
+            <SearchInput onSearch = {onSearch} />
             <ColorModeButton />
         </HStack>
     );

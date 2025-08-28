@@ -3,10 +3,10 @@ import {Input, InputGroup} from "@chakra-ui/react";
 import {BsSearch} from "react-icons/bs";
 
 interface Props {
-    onSearch: (serachQuery: string) => void
+    onSearch: (serachQuery: string) => void,
 }
 
-export const SerachInput = ({onSearch}: Props) => {
+export const SearchInput = ({onSearch}: Props) => {
     const ref = useRef<HTMLInputElement>(null);
 
     return (

@@ -19,7 +19,12 @@ export interface Game {
 }
 
 const UseGames = (gameQuery: GameQuery) => useData<Game>('games',
-    {params:{genres:gameQuery.genre?.id, platforms: gameQuery.platform?.id, ordering: gameQuery?.sortOrder}},
+    {params:{
+            genres:gameQuery.genre?.id,
+            platforms: gameQuery.platform?.id,
+            ordering: gameQuery?.sortOrder,
+            search: gameQuery?.searchQuery
+    }},
     [gameQuery])
 
 export default UseGames;

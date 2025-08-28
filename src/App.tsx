@@ -1,4 +1,4 @@
-import {Flex, Grid, GridItem, HStack} from "@chakra-ui/react";
+import {Box, Flex, Grid, GridItem, HStack} from "@chakra-ui/react";
 import {NavBar} from "@/components/NavBar";
 import {GameGrid} from "@/components/GameGrid";
 import {GenresList} from "@/components/GenresList";
@@ -7,11 +7,13 @@ import {Genre} from "@/hooks/useGenres";
 import {PlatformSelector} from "@/components/PlatformSelector";
 import {Platform} from "@/hooks/useGames";
 import {SortSelector} from "@/components/SortSelector";
+import {GameHeading} from "@/components/GameHeading";
 
 export interface GameQuery {
     genre: Genre | null,
     platform: Platform | null
     sortOrder: string
+    searchQuery: string
 }
 
 function App() {
@@ -29,16 +31,19 @@ function App() {
           }}
       >
           <GridItem area="nav">
-              <NavBar />
+              <NavBar onSearch = {(searchQuery) => setGameQuery({...gameQuery, searchQuery})} />
           </GridItem>
           <GridItem display={{ base: "none", lg: "block" }} area="aside" paddingX={5}>
               <GenresList selectedGenre = {gameQuery.genre} onSelectGenre={(genre) => setGameQuery({...gameQuery, genre})} />
           </GridItem>
           <GridItem area="main">
-              <Flex marginBottom={5} paddingLeft={2} gap={5}>
-                  <PlatformSelector selectedPlatform = {gameQuery.platform} onSelectPlatform = {(platform) => setGameQuery({...gameQuery, platform})} />
-                  <SortSelector selectedSortOrder={gameQuery.sortOrder} onSortOrderSelect={(sortOrder)=>setGameQuery({...gameQuery, sortOrder})}/>
-              </Flex>
+              <Box paddingLeft={2}>
+                  <GameHeading gameQuery = {gameQuery}/>
+                  <Flex marginBottom={5}  gap={5}>
+                      <PlatformSelector selectedPlatform = {gameQuery.platform} onSelectPlatform = {(platform) => setGameQuery({...gameQuery, platform})} />
+                      <SortSelector selectedSortOrder={gameQuery.sortOrder} onSortOrderSelect={(sortOrder)=>setGameQuery({...gameQuery, sortOrder})}/>
+                  </Flex>
+              </Box>
               <GameGrid gameQuery = {gameQuery}/>
           </GridItem>
 
