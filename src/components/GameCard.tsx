@@ -4,6 +4,7 @@ import {Game} from "@/hooks/useGames";
 import PlatformIconList from "@/components/PlatformIconList";
 import {CriticScore} from "@/components/CriticScore";
 import GetCroppedImageUrl from "@/services/image-url";
+import {RaitingEmoji} from "@/components/RaitingEmoji";
 
 
 interface Props {
@@ -21,6 +22,7 @@ export const GameCard = ({game} : Props) => {
                     <CriticScore score={game.metacritic} />
                 </HStack>
                 <Heading mt="2">{game.name}</Heading>
+                <RaitingEmoji raiting={game.rating_top}/>
             </CardBody>
         </Card.Root>
     );
