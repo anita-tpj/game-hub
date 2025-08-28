@@ -1,5 +1,5 @@
 import {SimpleGrid, Text} from "@chakra-ui/react";
-import UseGames, {Platform} from "@/hooks/useGames";
+import UseGames from "@/hooks/useGames";
 import {GameCard} from "@/components/GameCard";
 import {GameCardSkeleton} from "@/components/GameCardSkeleton";
 import {GameCardContainer} from "@/components/GameCardContainer";
